@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>물타기 평단가, 제대로 계산하는 법 | 재테크 계산기</title>
+<meta name="description" content="물타기 후 평단가는 수량 가중 평균으로 계산합니다. 숫자 예시로 새 평단가, 손익, 본전까지 필요한 상승률을 구하는 법과 물타기 전에 확인할 점을 정리했습니다.">
+<link rel="canonical" href="https://kidrain-hash.github.io/water-averaging.html">
+<meta name="robots" content="index, follow">
+<meta property="og:title" content="물타기 평단가, 제대로 계산하는 법">
+<meta property="og:description" content="물타기 후 평단가는 수량 가중 평균으로 계산합니다. 숫자 예시로 새 평단가, 손익, 본전까지 필요한 상승률을 구하는 법과 물타기 전에 확인할 점을 정리했습니다.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://kidrain-hash.github.io/water-averaging.html">
+<style>
+  :root { color-scheme: dark }
+  * { box-sizing: border-box; margin: 0; padding: 0 }
+  body { font-family: -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Malgun Gothic", "Noto Sans KR", sans-serif;
+    background: radial-gradient(120% 120% at 85% 0%, #14345c 0%, #0b1f3a 55%, #081627 100%); color: #eef4fb; padding: 40px 20px 56px; line-height: 1.75 }
+  .wrap { width: 100%; max-width: 760px; margin: 0 auto }
+  nav.top { font-size: 14px; margin-bottom: 26px }
+  nav.top a { color: #9fdcbf; text-decoration: none; margin-right: 14px }
+  nav.top a:hover { text-decoration: underline }
+  h1 { font-size: 28px; letter-spacing: -.03em; line-height: 1.4; margin-bottom: 10px }
+  .byline { font-size: 13.5px; color: #7f9dbe; margin-bottom: 26px }
+  h2 { font-size: 20px; letter-spacing: -.02em; margin: 32px 0 10px }
+  h3 { font-size: 16.5px; margin: 22px 0 8px }
+  p { color: #c7d8ec; font-size: 15.5px; margin-bottom: 13px }
+  ul, ol { color: #c7d8ec; font-size: 15.5px; margin: 0 0 13px 20px }
+  li { margin-bottom: 6px }
+  strong { color: #eef4fb }
+  a { color: #7ef0c0 }
+  table { width: 100%; border-collapse: collapse; margin: 14px 0 18px; font-size: 14.5px }
+  th, td { border: 1px solid rgba(255,255,255,.16); padding: 9px 12px; text-align: right; color: #c7d8ec }
+  th { background: rgba(255,255,255,.07); color: #eef4fb; text-align: center }
+  td:first-child, th:first-child { text-align: left }
+  .note { background: rgba(52,211,153,.1); border: 1px solid rgba(52,211,153,.35); border-radius: 14px; padding: 16px 20px; margin: 18px 0 }
+  .note p { margin-bottom: 0; font-size: 14.5px }
+  a.cta { display: inline-block; margin: 8px 0 4px; padding: 13px 28px; border-radius: 999px;
+    background: #7ef0c0; color: #0b1f3a; font-weight: 700; font-size: 16px; text-decoration: none }
+  a.cta:hover { background: #a5f7d4 }
+  .sources { font-size: 14px; color: #a9c2da }
+  footer { margin-top: 44px; padding-top: 20px; border-top: 1px solid rgba(255,255,255,.12); font-size: 13px; color: #7f9dbe; text-align: center; line-height: 1.8 }
+  footer a { color: #9fdcbf; text-decoration: none }
+</style>
+<!-- Google AdSense -->
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-2954552390530553" crossorigin="anonymous"></script>
+</head>
+<body>
+<main class="wrap">
+  <nav class="top"><a href="./">홈</a><a href="/finance-calc/">계산기</a><a href="about.html">소개·연락처</a><a href="privacy.html">개인정보처리방침</a></nav>
+
+  <h1>물타기 평단가, 제대로 계산하는 법</h1>
+  <p class="byline">작성: 재테크 계산기 운영자 · 최종 수정: 2026-12-19</p>
+  <p>주가가 떨어졌을 때 같은 종목을 더 사는 것을 흔히 물타기라고 합니다. 추가 매수 뒤 평균 매입 단가(평단가)가 얼마가 되는지, 지금 팔면 얼마를 잃는지, 본전까지 몇 % 올라야 하는지를 정확히 아는 것이 첫 단계입니다.</p>
+
+  <h2>평단가는 단순 평균이 아니라 가중 평균</h2>
+  <p>평단가 공식은 간단합니다.</p>
+  <div class="note"><p><strong>새 평단가 = (기존 단가 × 기존 수량 + 추가 단가 × 추가 수량) ÷ 전체 수량</strong></p></div>
+  <p>예를 들어 10,000원에 100주를 샀는데 주가가 8,000원으로 떨어져 100주를 더 샀다면, 총 매입 금액은 100만 원 + 80만 원 = 180만 원, 전체 수량은 200주이므로 평단가는 <strong>9,000원</strong>입니다. 두 단가의 단순 평균인 9,000원과 우연히 같지만, 수량이 다르면 결과가 달라집니다.</p>
+
+  <h2>숫자 예시: 수량이 다를 때</h2>
+  <table>
+    <tr><th>구분</th><th>단가</th><th>수량</th><th>금액</th></tr>
+    <tr><td>기존 보유</td><td>10,000원</td><td>100주</td><td>1,000,000원</td></tr>
+    <tr><td>추가 매수</td><td>8,000원</td><td>300주</td><td>2,400,000원</td></tr>
+    <tr><td>합계</td><td><strong>평단 8,500원</strong></td><td>400주</td><td>3,400,000원</td></tr>
+  </table>
+  <p>단순 평균으로 계산하면 (10,000 + 8,000) ÷ 2 = 9,000원이지만, 실제로는 8,000원에 산 수량이 세 배라 평단가는 8,500원까지 내려갑니다. 반대로 비싼 가격에 많이 사 둔 상태에서는 조금 더 사도 평단가가 거의 움직이지 않습니다.</p>
+
+  <h2>본전까지 몇 % 올라야 하나</h2>
+  <p>현재가가 8,000원이고 평단가가 9,000원이라면 손실률은 -11.1%입니다. 그런데 본전이 되려면 8,000원에서 9,000원으로, 즉 <strong>+12.5%</strong> 올라야 합니다. 떨어진 비율보다 올라야 할 비율이 더 크다는 점이 물타기 판단에서 자주 놓치는 부분입니다.</p>
+  <table>
+    <tr><th>손실률</th><th>본전까지 필요한 상승률</th></tr>
+    <tr><td>-10%</td><td>+11.1%</td></tr>
+    <tr><td>-20%</td><td>+25.0%</td></tr>
+    <tr><td>-30%</td><td>+42.9%</td></tr>
+    <tr><td>-50%</td><td>+100.0%</td></tr>
+  </table>
+
+  <h2>물타기 전에 확인할 세 가지</h2>
+  <ol>
+    <li><strong>떨어진 이유:</strong> 시장 전체가 흔들린 것인지, 그 회사의 실적·재무에 문제가 생긴 것인지 구분하세요. 이유가 후자라면 평단가를 낮추는 것보다 비중을 줄이는 편이 나을 수 있습니다.</li>
+    <li><strong>비중 상한:</strong> 추가 매수 후 그 종목이 전체 자산에서 차지하는 비중을 먼저 정하세요. 평단가는 낮아져도 한 종목에 돈이 몰리면 위험은 커집니다.</li>
+    <li><strong>거래 비용:</strong> 매매 수수료와 매도 시 거래세가 붙으므로, 실제 손익은 계산값보다 조금 나빠집니다. 증권사 수수료율은 각 증권사 안내에서 확인하세요.</li>
+  </ol>
+  <p>위 예시는 원리 설명을 위한 교육용 예시이며, 특정 종목의 매수·매도를 권하는 내용이 아닙니다. 주가는 오를 수도, 더 떨어질 수도 있습니다.</p>
+
+  <p><a class="cta" href="/finance-calc/">물타기 계산기 열기 →</a></p>
+
+  <h2>출처·참고</h2>
+  <p class="sources">증권 거래세율 등 세금 관련 기준은 <a href="https://www.nts.go.kr">국세청</a> 안내를, 투자자 보호와 금융상품 정보는 <a href="https://www.fss.or.kr">금융감독원</a> 자료를 확인하세요. 수수료율은 이용 중인 증권사 공시가 기준입니다.</p>
+
+  <footer>
+    모든 계산 결과와 예시는 입력값·가정에 따른 참고용 추정치이며 투자 권유나 세무 자문이 아닙니다.<br>
+    <a href="./">홈</a> · <a href="about.html">소개·연락처</a> · <a href="privacy.html">개인정보처리방침</a> · © 2026 재테크 계산기
+  </footer>
+</main>
+</body>
+</html>
