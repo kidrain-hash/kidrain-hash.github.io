@@ -1,0 +1,211 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>K-Pop Photocard Maker – Free Printable Photocard Creator</title>
+<meta name="description" content="Make your own K-pop style photocard for free. Upload a photo, pick a frame, add a name and group, then download a high-resolution printable PNG. Your photo never leaves your browser.">
+<link rel="canonical" href="https://kidrain-hash.github.io/photocard.html">
+<meta name="robots" content="index, follow">
+<meta property="og:title" content="K-Pop Photocard Maker">
+<meta property="og:description" content="Upload a photo, pick a frame, download a printable photocard. Free, no sign-up, photo stays in your browser.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://kidrain-hash.github.io/photocard.html">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-2954552390530553" crossorigin="anonymous"></script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;background:linear-gradient(160deg,#2b1055,#7597de);color:#fff;min-height:100vh;padding:28px 16px 48px}
+.wrap{max-width:980px;margin:0 auto}
+h1{text-align:center;font-size:clamp(26px,5vw,40px);letter-spacing:-.02em}
+.lead{text-align:center;opacity:.92;margin:10px auto 6px;max-width:640px;line-height:1.6}
+.privacy{text-align:center;font-size:14px;background:rgba(255,255,255,.16);border-radius:999px;padding:7px 16px;width:fit-content;margin:12px auto 24px}
+.layout{display:flex;gap:28px;flex-wrap:wrap;justify-content:center;align-items:flex-start}
+.preview{flex:0 1 340px;text-align:center}
+canvas{width:100%;max-width:340px;height:auto;border-radius:18px;box-shadow:0 18px 50px rgba(0,0,0,.45);touch-action:none;cursor:grab;background:#ddd}
+.hint{font-size:13px;opacity:.85;margin-top:10px}
+.panel{flex:1 1 320px;max-width:460px;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.25);border-radius:20px;padding:22px}
+label{display:block;font-size:14px;font-weight:600;margin:16px 0 6px}
+label:first-child{margin-top:0}
+input[type=text]{width:100%;padding:11px 13px;border-radius:10px;border:none;font-size:16px}
+input[type=range]{width:100%}
+input[type=file]{width:100%;font-size:15px}
+.frames{display:flex;gap:8px;flex-wrap:wrap}
+.frames button{flex:1 1 30%;padding:10px 4px;border-radius:10px;border:2px solid transparent;font-weight:700;cursor:pointer;font-size:14px}
+.frames button.on{border-color:#fff;outline:2px solid rgba(255,255,255,.5)}
+.f-pastel{background:linear-gradient(135deg,#ffd6e8,#c3e7ff)}
+.f-holo{background:linear-gradient(135deg,#f9a8d4,#a5b4fc,#6ee7b7,#fde68a)}
+.f-black{background:#111;color:#fff}
+.f-film{background:#f5efe0}
+.f-mint{background:linear-gradient(135deg,#a7f3d0,#fef9c3)}
+.f-lav{background:linear-gradient(135deg,#ddd6fe,#fbcfe8)}
+.download{width:100%;margin-top:22px;padding:15px;border:none;border-radius:14px;background:#ff4d8d;color:#fff;font-size:17px;font-weight:800;cursor:pointer}
+.download:active{transform:scale(.99)}
+.note{font-size:13px;opacity:.85;margin-top:10px;line-height:1.55}
+section.info{max-width:760px;margin:40px auto 0;line-height:1.75;background:rgba(0,0,0,.18);border-radius:18px;padding:24px}
+section.info h2{margin:14px 0 6px;font-size:20px}
+section.info h2:first-child{margin-top:0}
+footer{text-align:center;margin-top:32px;font-size:14px}
+footer a{color:#ffe3f0}
+</style>
+</head>
+<body>
+<div class="wrap">
+<h1>✨ K-Pop Photocard Maker</h1>
+<p class="lead">Turn any photo into a cute K-pop style photocard. Pick a frame, add a name and group, and download a print-ready PNG — free, no sign-up.</p>
+<p class="privacy">🔒 Your photo is processed only in your browser. Nothing is uploaded to a server.</p>
+
+<div class="layout">
+  <div class="preview">
+    <canvas id="card" width="1100" height="1700"></canvas>
+    <p class="hint">Drag the photo to reposition it.</p>
+  </div>
+  <div class="panel">
+    <label for="file">1. Upload your photo</label>
+    <input type="file" id="file" accept="image/*">
+    <label>2. Choose a frame</label>
+    <div class="frames" id="frames">
+      <button data-f="pastel" class="f-pastel on">Pastel</button>
+      <button data-f="holo" class="f-holo">Holo</button>
+      <button data-f="black" class="f-black">Black</button>
+      <button data-f="film" class="f-film">Film</button>
+      <button data-f="mint" class="f-mint">Mint</button>
+      <button data-f="lav" class="f-lav">Lavender</button>
+    </div>
+    <label for="name">3. Name</label>
+    <input type="text" id="name" maxlength="24" placeholder="e.g. MINAMI" value="YOUR NAME">
+    <label for="group">Group / text</label>
+    <input type="text" id="group" maxlength="32" placeholder="e.g. MY GROUP" value="MY GROUP">
+    <label for="zoom">Photo zoom</label>
+    <input type="range" id="zoom" min="50" max="300" value="100">
+    <label for="posx">Move left / right</label>
+    <input type="range" id="posx" min="-50" max="50" value="0">
+    <label for="posy">Move up / down</label>
+    <input type="range" id="posy" min="-50" max="50" value="0">
+    <button class="download" id="dl">⬇ Download PNG (print size)</button>
+    <p class="note">Downloads at 1650 × 2550 px, sized for the standard 55 × 85 mm photocard. Print on glossy photo paper and trim the corners for a real-card feel.</p>
+  </div>
+</div>
+
+<section class="info">
+<h2>How to make your photocard</h2>
+<p>Upload a portrait photo, choose one of six frames, type a name and group, adjust the zoom and position, then download. The whole card is drawn on your device, so it works on phones and computers and your photo is never sent anywhere.</p>
+<h2>Printing tips</h2>
+<p>Standard photocards are 55 × 85 mm. Print the downloaded PNG at that size on glossy or satin photo paper (300 gsm works well), then round the corners with a corner punch or scissors. For a holographic finish, slide the card into a holo sleeve.</p>
+<h2>Please respect copyright</h2>
+<p>Use photos you took yourself or have permission to use. This tool is for personal, non-commercial fan projects — please don't sell cards made with other people's photos or agency artwork.</p>
+</section>
+
+<footer><a href="./">← Home</a> · <a href="about.html">About</a> · <a href="privacy.html">Privacy</a></footer>
+</div>
+
+<script>
+const cv=document.getElementById('card'),ctx=cv.getContext('2d');
+const W=1100,H=1700;
+let img=null,frame='pastel';
+const $=id=>document.getElementById(id);
+
+function roundRect(c,x,y,w,h,r){c.beginPath();c.moveTo(x+r,y);c.arcTo(x+w,y,x+w,y+h,r);c.arcTo(x+w,y+h,x,y+h,r);c.arcTo(x,y+h,x,y,r);c.arcTo(x,y,x+w,y,r);c.closePath()}
+
+function frameColors(){
+  switch(frame){
+    case 'holo': return ['#f9a8d4','#a5b4fc','#6ee7b7','#fde68a'];
+    case 'black': return ['#1a1a1a','#333'];
+    case 'film': return ['#f5efe0','#e8dcc0'];
+    case 'mint': return ['#a7f3d0','#fef9c3'];
+    case 'lav': return ['#ddd6fe','#fbcfe8'];
+    default: return ['#ffd6e8','#c3e7ff'];
+  }
+}
+function dark(){return frame==='black'}
+
+function draw(c,scale){
+  c.save();c.scale(scale,scale);
+  // card background
+  const g=c.createLinearGradient(0,0,W,H);
+  const cols=frameColors();
+  cols.forEach((col,i)=>g.addColorStop(i/(cols.length-1),col));
+  roundRect(c,0,0,W,H,70);c.fillStyle=g;c.fill();
+  c.clip();
+  // photo area
+  const px=55,py=55,pw=W-110,ph=H-360;
+  c.save();roundRect(c,px,py,pw,ph,48);c.clip();
+  if(img){
+    const zoom=$('zoom').value/100;
+    const base=Math.max(pw/img.width,ph/img.height)*zoom;
+    const dw=img.width*base,dh=img.height*base;
+    const ox=px+(pw-dw)/2+($('posx').value/100)*pw;
+    const oy=py+(ph-dh)/2+($('posy').value/100)*ph;
+    c.drawImage(img,ox,oy,dw,dh);
+  }else{
+    const pg=c.createLinearGradient(0,py,0,py+ph);
+    pg.addColorStop(0,'#e0e7ff');pg.addColorStop(1,'#fce7f3');
+    c.fillStyle=pg;c.fillRect(px,py,pw,ph);
+    c.fillStyle='#8b7bb8';c.font='700 54px sans-serif';c.textAlign='center';
+    c.fillText('Upload a photo',W/2,py+ph/2-10);
+    c.font='400 38px sans-serif';
+    c.fillText('to see it here ✨',W/2,py+ph/2+55);
+  }
+  c.restore();
+  // sparkles
+  c.font='52px sans-serif';c.textAlign='left';
+  c.fillText('✨',78,140);c.fillText('💖',W-160,140);
+  c.fillText('⭐',78,py+ph-40);c.fillText('✨',W-160,py+ph-40);
+  if(frame==='film'){
+    c.fillStyle='#222';
+    for(let y=90;y<H-90;y+=110){c.fillRect(14,y,26,52);c.fillRect(W-40,y,26,52)}
+  }
+  // texts
+  const tc=dark()?'#ffffff':'#3b2d5c';
+  c.fillStyle=tc;c.textAlign='center';
+  c.font='800 92px "Segoe UI",sans-serif';
+  c.fillText(($('name').value||'').toUpperCase(),W/2,H-185,W-140);
+  c.font='600 52px "Segoe UI",sans-serif';
+  c.globalAlpha=.85;
+  c.fillText(($('group').value||'').toUpperCase(),W/2,H-105,W-140);
+  c.globalAlpha=1;
+  c.font='44px sans-serif';
+  c.fillText('♡ ♡ ♡',W/2,H-38);
+  c.restore();
+}
+function render(){ctx.clearRect(0,0,W,H);draw(ctx,1)}
+
+$('file').addEventListener('change',e=>{
+  const f=e.target.files[0];if(!f)return;
+  const url=URL.createObjectURL(f);
+  const i=new Image();
+  i.onload=()=>{img=i;render();URL.revokeObjectURL(url)};
+  i.src=url;
+});
+$('frames').addEventListener('click',e=>{
+  const b=e.target.closest('button');if(!b)return;
+  frame=b.dataset.f;
+  document.querySelectorAll('#frames button').forEach(x=>x.classList.toggle('on',x===b));
+  render();
+});
+['name','group','zoom','posx','posy'].forEach(id=>$(id).addEventListener('input',render));
+
+// drag to move
+let drag=null;
+cv.addEventListener('pointerdown',e=>{drag={x:e.clientX,y:e.clientY,px:+$('posx').value,py:+$('posy').value};cv.setPointerCapture(e.pointerId)});
+cv.addEventListener('pointermove',e=>{
+  if(!drag)return;
+  const r=cv.getBoundingClientRect();
+  $('posx').value=Math.max(-50,Math.min(50,drag.px+(e.clientX-drag.x)/r.width*100));
+  $('posy').value=Math.max(-50,Math.min(50,drag.py+(e.clientY-drag.y)/r.height*100));
+  render();
+});
+cv.addEventListener('pointerup',()=>drag=null);
+
+$('dl').addEventListener('click',()=>{
+  const out=document.createElement('canvas');
+  out.width=1650;out.height=2550;
+  draw(out.getContext('2d'),1.5);
+  const a=document.createElement('a');
+  a.download='photocard.png';
+  a.href=out.toDataURL('image/png');
+  a.click();
+});
+render();
+</script>
+</body>
+</html>
